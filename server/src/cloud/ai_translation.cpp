@@ -62,6 +62,8 @@ std::string LanguageName(const std::string &code)
         return "越南语";
     if (code == "it")
         return "意大利语";
+    if (code == "id")
+        return "印尼语";
     return code;
 }
 

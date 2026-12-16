@@ -161,7 +161,7 @@ struct TencentTmtConfig
     std::string secret_key;
     std::string region = "ap-guangzhou";
     // Language shown beside Chinese candidates. Tencent TMT language codes:
-    // en / fr / ja / es / ru / de / ko / th / vi / it.
+    // en / fr / ja / es / ru / de / ko / th / vi / it / id.
     std::string target_language = "en";
 };
 
@@ -922,7 +922,7 @@ bool SetConfiguredNiuTransString(const std::string &key, const std::string &valu
 const BilibiliTranslateConfig &GetConfiguredBilibiliTranslate();
 bool SetConfiguredBilibiliTranslateString(const std::string &key, const std::string &value);
 bool IsValidTranslationProvider(const std::string &provider);
-// 英文候选可选的目标语种：中文，加上中文候选可选的除英语外的那些。
+// 英文候选可选的目标语种：中文，加上中文候选可选的除英语、印尼语外的那些。
 bool IsValidEnglishTranslationTargetLanguage(const std::string &language);
 std::shared_ptr<const TranslationConfig> GetConfiguredTranslation();
 // key 为 provider、english_provider 或 english_target_language。

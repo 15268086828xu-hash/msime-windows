@@ -403,7 +403,8 @@ bool IsValidTranslationProvider(const std::string &provider)
 
 bool IsValidEnglishTranslationTargetLanguage(const std::string &language)
 {
-    return language == "zh" || (language != "en" && IsValidTranslationTargetLanguage(language));
+    return language == "zh" ||
+           (language != "en" && language != "id" && IsValidTranslationTargetLanguage(language));
 }
 
 namespace

@@ -285,3 +285,32 @@ TEST_CASE(translation_page_lists_each_sides_credentials_in_its_own_card)
     REQUIRE(same.InChineseCard(both[0]));
     REQUIRE(same.InEnglishCard(both[1]));
 }
+
+TEST_CASE(translation_page_offers_indonesian_only_for_chinese_candidates)
+{
+    auto &scene = TranslationPageScene::Open(true, true);
+    native_settings::Dropdown *indonesian = nullptr;
+    size_t matches = 0;
+    for (auto *dropdown : scene.Visible<native_settings::Dropdown>())
+    {
+        const auto &options = dropdown->GetOptions();
+        bool hasIndonesian = false;
+        for (const auto &option : options)
+        {
+            if (option.value == "id" && option.label == L"印尼语")
+            {
+                hasIndonesian = true;
+                break;
+            }
+        }
+        if (hasIndonesian)
+        {
+            ++matches;
+            indonesian = dropdown;
+        }
+    }
+    REQUIRE(matches == 1);
+    REQUIRE(indonesian != nullptr);
+    REQUIRE(scene.InChineseCard(indonesian->GetBounds()));
+    REQUIRE_EQ(indonesian->GetValue(), std::string("en"));
+}

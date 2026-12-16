@@ -724,3 +724,15 @@ TEST_CASE(shipped_ai_candidate_position_defaults_and_upgrade_preserve_user_choic
         REQUIRE_EQ(preserved["ai_assistant"]["candidate_position"].value_or(std::string()), std::string("second"));
     }
 }
+
+TEST_CASE(translation_target_language_offers_indonesian_for_chinese_candidates_only)
+{
+    using namespace ime_config_detail;
+    REQUIRE(IsValidTranslationTargetLanguage("id"));
+    REQUIRE(IsValidTranslationTargetLanguage("en"));
+    REQUIRE(!IsValidTranslationTargetLanguage("xx"));
+    REQUIRE(IsValidEnglishTranslationTargetLanguage("zh"));
+    REQUIRE(IsValidEnglishTranslationTargetLanguage("th"));
+    REQUIRE(!IsValidEnglishTranslationTargetLanguage("en"));
+    REQUIRE(!IsValidEnglishTranslationTargetLanguage("id"));
+}

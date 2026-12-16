@@ -26,6 +26,8 @@ TEST_CASE(BilibiliTranslationBuildsOfficialPrompt)
                std::string("请将以下中文文本翻译为英语，直接输出翻译结果，不要进行任何解释。\n\n你好"));
     REQUIRE_EQ(BilibiliTranslation::detail::BuildPrompt("hello", "en", "zh"),
                std::string("请将以下英语文本翻译为中文，直接输出翻译结果，不要进行任何解释。\n\nhello"));
+    REQUIRE_EQ(BilibiliTranslation::detail::BuildPrompt("你好", "zh", "id"),
+               std::string("请将以下中文文本翻译为印尼语，直接输出翻译结果，不要进行任何解释。\n\n你好"));
 }
 
 TEST_CASE(BilibiliTranslationRequestDisablesThinking)

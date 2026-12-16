@@ -563,7 +563,7 @@ bool IsValidSettingsWindowLinger(const std::string &linger)
 
 bool IsValidTranslationTargetLanguage(const std::string &language)
 {
-    static constexpr std::string_view kLanguages[] = {"en", "fr", "ja", "es", "ru", "de", "ko", "th", "vi", "it"};
+    static constexpr std::string_view kLanguages[] = {"en", "fr", "ja", "es", "ru", "de", "ko", "th", "vi", "it", "id"};
     return std::find(std::begin(kLanguages), std::end(kLanguages), language) != std::end(kLanguages);
 }
 } // namespace ime_config_detail

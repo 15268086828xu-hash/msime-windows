@@ -2255,7 +2255,8 @@ VisualPtr BuildTranslationPage(PageContext &context)
                                   {"ko", L"韩语"},
                                   {"th", L"泰语"},
                                   {"vi", L"越南语"},
-                                  {"it", L"意大利语"}}),
+                                  {"it", L"意大利语"},
+                                  {"id", L"印尼语"}}),
                          language, ValueKind::String, [s](const std::string &value) { s->SyncTarget(value); });
         auto provider = BindDropdown(context, "translation.provider", providerOptions(), language, ValueKind::String,
                                      [s](const std::string &value) {
@@ -2288,7 +2289,7 @@ VisualPtr BuildTranslationPage(PageContext &context)
     // ---- 英文候选翻译 ----
     {
         auto master = std::make_shared<ToggleSwitch>(false);
-        // 英文候选可选的目标语种：中文，加上中文候选那边除英语外的语种。
+        // 英文候选可选的目标语种：中文，加上中文候选那边除英语、印尼语外的语种。
         auto target = BindDropdown(context, "translation.english_target_language",
                                    Options({{"zh", L"中文"},
                                             {"fr", L"法语"},

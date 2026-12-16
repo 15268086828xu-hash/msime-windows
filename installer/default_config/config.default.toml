@@ -149,7 +149,7 @@ enabled = false
 secret_id = "<YOUR_TENCENT_SECRET_ID>"
 secret_key = "<YOUR_TENCENT_SECRET_KEY>"
 region = "ap-guangzhou"
-# 候选词翻译/背单词目标语种：en / fr / ja / es / ru / de / ko / th / vi / it
+# 候选词翻译/背单词目标语种：en / fr / ja / es / ru / de / ko / th / vi / it / id
 target_language = "en"
 
 #

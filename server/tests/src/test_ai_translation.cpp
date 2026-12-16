@@ -33,6 +33,14 @@ TEST_CASE(AiTranslationValidatesConfig)
     }
 }
 
+TEST_CASE(AiTranslationNamesIndonesianTargetInPrompt)
+{
+    AiTranslation::Config config{"deepseek", "https://api.deepseek.com/chat/completions", "sk-test", "deepseek-chat"};
+    const auto body = AiTranslation::detail::BuildRequestBody(config, {"你好"}, "zh", "id");
+    const auto prompt = body["messages"][0]["content"].get<std::string>();
+    REQUIRE(prompt.find("目标语言是印尼语") != std::string::npos);
+}
+
 TEST_CASE(AiTranslationBuildsConfigFromTranslationSnapshot)
 {
     TranslationConfig snapshot;
